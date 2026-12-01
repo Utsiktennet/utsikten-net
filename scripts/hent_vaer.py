@@ -1,7 +1,7 @@
 """Henter værvarsel for Utsikten (Holtardalen, Rauland) fra api.met.no og skriver weather.json."""
 import json, sys, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
-LAT, LON = 59.72, 7.98
+LAT, LON = 59.7193, 8.1557
 TZ = ZoneInfo("Europe/Oslo")
 url = f"https://api.met.no/weatherapi/locationforecast/2.0/compact?lat={LAT}&lon={LON}"
 req = urllib.request.Request(url, headers={"User-Agent": "hytta-utsikten/1.0 (personal cabin page)"})
