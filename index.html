@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hytta vår</title>
+<title>Hyttavår</title>
 <meta name="description" content="Utsikten, hytta vår i Holtardalen i Rauland.">
-<meta property="og:title" content="Hytta vår – Utsikten">
+<meta property="og:title" content="Hyttavår – Utsikten i Rauland">
 <meta property="og:image" content="https://utsikten.net/img/natt-heis.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -54,6 +54,12 @@ body[data-view="om"] .home-only { display: none !important; }
 .dots { position: absolute; z-index: 2; top: clamp(14px, 3vw, 22px); right: clamp(14px, 3vw, 22px); display: flex; gap: 6px; }
 .dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.45); cursor: pointer; }
 .dots button[aria-current="true"] { background: #ffffff; }
+
+/* Teaser */
+.teaser { display: grid; gap: 8px; max-width: 62ch; padding: 4px 4px 8px; }
+.teaser p { font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.55; }
+.gallery-sec { display: grid; gap: 14px; }
+.gallery-sec h2 { font-size: 1.45rem; }
 
 /* Bildevegg */
 .wall { columns: 2 340px; column-gap: 12px; }
@@ -123,13 +129,37 @@ footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--li
     <div class="hero-text">
       <div>
         <span class="label">Utsikten · Holtardalen · Rauland</span>
-        <h1>Hytta vår</h1>
+        <h1>Hyttavår</h1>
       </div>
-      <a class="om-btn" href="#om">Om hytta vår →</a>
+      <a class="om-btn" href="#om">Om hyttavår →</a>
     </div>
   </header>
 
-  <section class="wall home-only" id="wall" aria-label="Bilder fra hytta">
+
+  <section class="teaser home-only" aria-label="Rauland">
+    <span class="label">Vakre Rauland</span>
+    <p>Rauland ligger i Vest-Telemark, mellom Totak og Hardangervidda. Om vinteren går skiløypene og bakkene rett forbi hytta, og om sommeren venter fjellturer og blanke vann så langt øyet rekker.</p>
+  </section>
+
+  <!-- Om hyttavår -->
+  <div class="om-top om-only"><a class="back" href="#">← Hyttavår</a><span class="label">Utsikten · Holtardalen · Rauland</span></div>
+
+  <section class="om-intro om-only">
+    <span class="label">Om hyttavår</span>
+    <h1>Velkommen til Utsikten</h1>
+    <p>Hytta ligger høyt i Holtardalen i Rauland, med torvtak, stolheisen like utenfor og utsikt over dalen. Her samles vi til skiferier, langhelger og sommerdager i fjellet.</p>
+  </section>
+
+  <section class="story om-only" id="story" aria-label="Året på Utsikten">
+    <article class="card"><button type="button"><img src="img/hytta-vinter.jpg" alt="Hytta om vinteren" loading="lazy"></button><div><h2>Vinter</h2><p>Ski på rett utenfor døra. Etterpå venter boblebadet og bålpanna.</p></div></article>
+    <article class="card"><button type="button"><img src="img/hytta-sommer.jpg" alt="Hytta om sommeren" loading="lazy"></button><div><h2>Sommer og høst</h2><p>Fjellturer, bading i Totak og lange, lyse kvelder på terrassen.</p></div></article>
+    <article class="card"><video src="img/terrasse.mp4" poster="img/terrasse-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Video av bål i bålpanna"></video><div><h2>Terrassen</h2><p>Bålpanna, stolene i lyset fra vinduene og boblebadet med utsikt mot heistraseen.</p></div></article>
+    <article class="card"><button type="button"><img src="img/natt-mane.jpg" alt="Månen over heistraseen" loading="lazy"></button><div><h2>Kveldene</h2><p>Stjernehimmel, månen bak fjellet og stillheten når heisen har stoppet.</p></div></article>
+  </section>
+
+  <section class="om-only gallery-sec" aria-labelledby="bilder-h">
+    <h2 id="bilder-h">Bilder fra hytta</h2>
+    <div class="wall" id="wall">
     <figure><button type="button"><img src="img/hytta-vinter.jpg" alt="Hytta om vinteren" loading="lazy"></button><figcaption>Vinter</figcaption></figure>
     <figure><button type="button"><img src="img/terrasse-natt.jpg" alt="Terrassen en vinterkveld med stoler og boblebadet i enden" loading="lazy"></button><figcaption>Terrassen</figcaption></figure>
     <figure><button type="button"><img src="img/solnedgang.jpg" alt="Solnedgang ved stolheisen på toppen" loading="lazy"></button><figcaption>Toppen</figcaption></figure>
@@ -139,22 +169,7 @@ footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--li
     <figure><button type="button"><img src="img/natt-mane.jpg" alt="Månen stiger opp bak heistraseen" loading="lazy"></button><figcaption>Månenatt</figcaption></figure>
     <figure><button type="button"><img src="img/balpanne.jpg" alt="Bålpanna på terrassen med utsikt over fjellet" loading="lazy"></button><figcaption>Bålpanna</figcaption></figure>
     <figure><button type="button"><img src="img/natt-heis.jpg" alt="Stjernehimmel over stolheisen og hyttefeltet" loading="lazy"></button><figcaption>Stjernenatt</figcaption></figure>
-  </section>
-
-  <!-- Om hytta vår -->
-  <div class="om-top om-only"><a class="back" href="#">← Hytta vår</a><span class="label">Utsikten · Holtardalen · Rauland</span></div>
-
-  <section class="om-intro om-only">
-    <span class="label">Om hytta vår</span>
-    <h1>Velkommen til Utsikten</h1>
-    <p>Hytta vår ligger høyt i Holtardalen i Rauland, med torvtak, stolheisen like utenfor og utsikt over dalen. Her samles vi til skiferier, langhelger og sommerdager i fjellet.</p>
-  </section>
-
-  <section class="story om-only" id="story" aria-label="Året på Utsikten">
-    <article class="card"><button type="button"><img src="img/hytta-vinter.jpg" alt="Hytta om vinteren" loading="lazy"></button><div><h2>Vinter</h2><p>Ski på rett utenfor døra. Etterpå venter boblebadet og bålpanna.</p></div></article>
-    <article class="card"><button type="button"><img src="img/hytta-sommer.jpg" alt="Hytta om sommeren" loading="lazy"></button><div><h2>Sommer og høst</h2><p>Fjellturer, bading i Totak og lange, lyse kvelder på terrassen.</p></div></article>
-    <article class="card"><video src="img/terrasse.mp4" poster="img/terrasse-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Video av bål i bålpanna"></video><div><h2>Terrassen</h2><p>Bålpanna, stolene i lyset fra vinduene og boblebadet med utsikt mot heistraseen.</p></div></article>
-    <article class="card"><button type="button"><img src="img/natt-mane.jpg" alt="Månen over heistraseen" loading="lazy"></button><div><h2>Kveldene</h2><p>Stjernehimmel, månen bak fjellet og stillheten når heisen har stoppet.</p></div></article>
+    </div>
   </section>
 
   <footer><span>Bildene er tatt av familien.</span><span>Værdata fra Meteorologisk institutt og Yr.</span></footer>
