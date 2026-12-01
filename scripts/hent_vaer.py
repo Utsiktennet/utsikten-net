@@ -10,7 +10,7 @@ days = {}
 for t in d["properties"]["timeseries"]:
     when = dt.datetime.fromisoformat(t["time"].replace("Z", "+00:00")).astimezone(TZ)
     key = when.date().isoformat()
-    day = days.setdefault(key, {"date": key, "min": None, "max": None, "precip": 0.0, "wind": 0.0, "symbol": None, "_dist": 99})
+    day = days.setdefault(key, {"date": key, "min": None, "max": None, "precip": 0.0, "wind": 0.0, "symbol": None, "_dist": 99, "parts": [None, None, None, None], "_pq": [9, 9, 9, 9]})
     det = t["data"]["instant"]["details"]
     temp = det.get("air_temperature")
     if temp is not None:
@@ -21,12 +21,18 @@ for t in d["properties"]["timeseries"]:
     if n1: day["precip"] += n1["details"].get("precipitation_amount", 0)
     elif n6 and when.hour % 6 == 0: day["precip"] += n6["details"].get("precipitation_amount", 0)
     sym = (n6 or n1 or t["data"].get("next_12_hours") or {}).get("summary", {}).get("symbol_code")
+    # Symbol per døgndel (natt 0-6, morgen 6-12, ettermiddag 12-18, kveld 18-24), som på Yr
+    q = when.hour // 6
+    if n6 and when.hour % 6 == 0 and day["_pq"][q] > 0:
+        day["parts"][q], day["_pq"][q] = n6["summary"]["symbol_code"], 0
+    elif n1 and day["_pq"][q] > 1:
+        day["parts"][q], day["_pq"][q] = n1["summary"]["symbol_code"], 1
     dist = abs(when.hour - 12)
     if sym and dist < day["_dist"]:
         day["symbol"], day["_dist"] = sym, dist
 out = []
 for k in sorted(days)[:8]:
-    x = days[k]; x.pop("_dist")
+    x = days[k]; x.pop("_dist"); x.pop("_pq")
     if x["min"] is None or x["symbol"] is None: continue
     x["min"], x["max"] = round(x["min"]), round(x["max"])
     x["precip"], x["wind"] = round(x["precip"], 1), round(x["wind"])

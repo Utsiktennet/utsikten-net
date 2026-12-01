@@ -26,7 +26,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); }
+  padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
 img, video { max-width: 100%; display: block; }
 [hidden] { display: none !important; }
 .wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; }
@@ -93,25 +93,46 @@ footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--li
 .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--on-photo); }
 .lb-bar button { font: inherit; font-weight: 600; color: var(--on-photo); background: rgba(255,255,255,.12); border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
 
-/* Værlinje */
-.ticker { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; background: #f4f7f5; color: #16201c; border-top: 1px solid #d6dedb;
-  padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
-  display: flex; align-items: stretch; font-size: 0.88rem; box-shadow: 0 -4px 16px rgba(0,0,0,.08); }
-.ticker-tag { flex: none; display: flex; align-items: center; padding: 11px 14px; font-weight: 600; color: #2d5a47; text-decoration: none; background: #e2ebe6; }
-.ticker-view { overflow: hidden; flex: 1; min-width: 0; display: flex; align-items: center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
-.ticker-track { display: flex; width: max-content; animation: tick var(--dur, 40s) linear infinite; }
-.ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
-.ticker-set { display: flex; gap: 28px; padding-right: 28px; white-space: nowrap; }
-.wx { display: inline-flex; gap: 7px; align-items: baseline; font-variant-numeric: tabular-nums; }
-.wx b { font-weight: 600; }
-.wx .dim { opacity: .78; }
-@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+/* Værboks nede til høyre */
+.wx-box { position: fixed; z-index: 15; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  width: min(400px, calc(100vw - 32px)); background: #ffffff; color: #16201c; border: 1px solid #d6dedb; border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(10, 20, 16, .16); font-size: 0.88rem; overflow: hidden; }
+.wx-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px 6px; }
+.wx-head b { font-family: var(--display); font-size: 0.98rem; }
+.wx-head a { color: #2d5a47; font-weight: 600; text-decoration: none; font-size: 0.82rem; }
+.wx-head button { all: unset; cursor: pointer; color: #5a6963; font-size: 1.1rem; line-height: 1; padding: 2px 4px; border-radius: 6px; }
+.wx-head button:focus-visible, .wx-pill:focus-visible { outline: 3px solid #2d5a47; outline-offset: 2px; }
+.wx-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.wx-table th { font-weight: 500; font-size: 0.7rem; color: #5a6963; text-align: center; padding: 0 2px 4px; }
+.wx-table th:first-child { text-align: left; padding-left: 14px; }
+.wx-table td { border-top: 1px solid #e6ece9; padding: 8px 2px; text-align: center; white-space: nowrap; }
+.wx-table td.day { text-align: left; padding-left: 14px; font-weight: 600; }
+.wx-table td.ic { font-size: 1.15rem; width: 30px; }
+.wx-table td.t { font-weight: 600; padding-left: 8px; }
+.wx-table .warm { color: #c0261b; }
+.wx-table .cold { color: #1d63c7; }
+.wx-table .sep { color: #9aa7a1; font-weight: 400; }
+.wx-table td.mm { color: #1d63c7; }
+.wx-table td.wind { padding-right: 14px; }
+.wx-foot { padding: 6px 14px 10px; color: #5a6963; font-size: 0.72rem; }
+.wx-pill { position: fixed; z-index: 15; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  border: 1px solid #d6dedb; background: #ffffff; color: #16201c; font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(10, 20, 16, .14); cursor: pointer; }
+@media (max-width: 440px) {
+  .wx-box { font-size: 0.8rem; }
+  .wx-table td.ic { font-size: 0.95rem; width: 22px; }
+  .wx-table th, .wx-table td { padding-left: 1px; padding-right: 1px; }
+  .wx-table th:first-child, .wx-table td.day { padding-left: 12px; }
+  .wx-table td.wind { padding-right: 12px; }
+  .wx-table th:nth-child(2), .wx-table th:nth-child(3), .wx-table th:nth-child(4), .wx-table th:nth-child(5) { font-size: 0; }
+  .wx-table th:nth-child(2)::after { content: "N"; font-size: 0.68rem; }
+  .wx-table th:nth-child(3)::after { content: "M"; font-size: 0.68rem; }
+  .wx-table th:nth-child(4)::after { content: "E"; font-size: 0.68rem; }
+  .wx-table th:nth-child(5)::after { content: "K"; font-size: 0.68rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero .slide { transition: none; }
-  .ticker-track { animation: none; }
-  .ticker-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .ticker-set + .ticker-set { display: none; }
   .wall img { transition: none; }
 }
 </style>
@@ -185,10 +206,15 @@ footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--li
   </div>
 </div>
 
-<nav class="ticker" aria-label="Værvarsel">
-  <a class="ticker-tag" href="https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/10-986344/Norge/Telemark/Vinje/Holtarbakken" target="_blank" rel="noopener">Været ↗</a>
-  <div class="ticker-view"><div class="ticker-track" id="wx-track" style="animation: none"><div class="ticker-set"><span class="wx dim">Henter værvarsel for Holtardalen …</span></div></div></div>
-</nav>
+<aside class="wx-box" id="wx-box" aria-labelledby="wx-title" hidden>
+  <div class="wx-head"><b id="wx-title">Været på Utsikten</b><span><a href="https://www.yr.no/nb/v%C3%A6rvarsel/daglig-tabell/10-986344/Norge/Telemark/Vinje/Holtarbakken" target="_blank" rel="noopener">Yr ↗</a> <button type="button" id="wx-min" aria-label="Skjul været">–</button></span></div>
+  <table class="wx-table">
+    <thead><tr><th scope="col">Dag</th><th scope="col" title="Natt">Natt</th><th scope="col" title="Morgen">Morg.</th><th scope="col" title="Ettermiddag">Etterm.</th><th scope="col" title="Kveld">Kveld</th><th scope="col">Temp.</th><th scope="col">Nedbør</th><th scope="col">Vind</th></tr></thead>
+    <tbody id="wx-rows"></tbody>
+  </table>
+  <div class="wx-foot" id="wx-foot">Holtardalen · Data fra MET Norge</div>
+</aside>
+<button class="wx-pill" id="wx-pill" type="button" hidden>Været ☁️</button>
 
 <script>
 (function () {
@@ -246,31 +272,47 @@ footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--li
   bindSet("#story", "h2");
   if (reduce) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
 
-  /* ---------- Vær ---------- */
-  const SYM = [["thunder", "⛈️", "Torden"], ["sleet", "🌨️", "Sludd"], ["snow", "❄️", "Snø"], ["rain", "🌧️", "Regn"], ["fog", "🌫️", "Tåke"],
-    ["partlycloudy", "⛅", "Delvis skyet"], ["cloudy", "☁️", "Skyet"], ["fair", "🌤️", "Lettskyet"], ["clearsky", "☀️", "Klarvær"]];
-  function sym(code) { const c = String(code || ""); for (const [k, i, t] of SYM) if (c.includes(k)) return [i, c.startsWith("light") ? "Lett " + t.toLowerCase() : c.startsWith("heavy") ? "Kraftig " + t.toLowerCase() : t]; return ["·", ""]; }
+  /* ---------- Vær (tre dager, som Yr) ---------- */
+  function sym(code) {
+    const c = String(code || "");
+    if (!c) return ["", ""];
+    const night = c.endsWith("_night");
+    if (c.includes("thunder")) return ["⛈️", "Torden"];
+    if (c.includes("sleet")) return ["🌨️", "Sludd"];
+    if (c.includes("snow")) return ["❄️", "Snø"];
+    if (c.includes("rain")) return ["🌧️", "Regn"];
+    if (c.includes("fog")) return ["🌫️", "Tåke"];
+    if (c.startsWith("partlycloudy")) return [night ? "☁️" : "⛅", "Delvis skyet"];
+    if (c.startsWith("cloudy")) return ["☁️", "Skyet"];
+    if (c.startsWith("fair")) return [night ? "🌙" : "🌤️", "Lettskyet"];
+    if (c.startsWith("clearsky")) return [night ? "🌙" : "☀️", "Klarvær"];
+    return ["·", ""];
+  }
   function iso(off) { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  const fmtDay = new Intl.DateTimeFormat("nb-NO", { weekday: "short", day: "numeric", month: "short" });
-  function dayName(d) { if (d === iso(0)) return "I dag"; if (d === iso(1)) return "I morgen"; const t = Date.parse(d + "T12:00:00"); return isNaN(t) ? d : fmtDay.format(new Date(t)); }
+  const fmtDay = new Intl.DateTimeFormat("nb-NO", { weekday: "long" });
+  function dayName(d) { if (d === iso(0)) return "I dag"; if (d === iso(1)) return "I morgen"; const t = Date.parse(d + "T12:00:00"); if (isNaN(t)) return d; const n = fmtDay.format(new Date(t)); return n.charAt(0).toUpperCase() + n.slice(1); }
+  function deg(v) { const n = Number(v); return el("span", n >= 0 ? "warm" : "cold", n + "°"); }
+  const box = document.getElementById("wx-box"), pill = document.getElementById("wx-pill");
+  function setOpen(open) { box.hidden = !open; pill.hidden = open; try { localStorage.setItem("wx-open", open ? "1" : "0"); } catch (e) {} }
+  document.getElementById("wx-min").addEventListener("click", () => { setOpen(false); pill.focus(); });
+  pill.addEventListener("click", () => setOpen(true));
   function renderWeather(doc) {
-    const track = document.getElementById("wx-track");
-    const days = (doc && Array.isArray(doc.days) ? doc.days : []).filter((x) => String(x.date) >= iso(0));
-    if (!days.length) { const s = el("div", "ticker-set"); s.append(el("span", "wx dim", "Værvarselet er ikke tilgjengelig akkurat nå. Trykk «Været» for Yr.")); track.replaceChildren(s); return; }
-    function makeSet(hidden) {
-      const s = el("div", "ticker-set"); if (hidden) s.setAttribute("aria-hidden", "true");
-      for (const x of days) {
-        const [ic, txt] = sym(x.symbol); const w = el("span", "wx");
-        w.append(el("b", null, dayName(String(x.date))), el("span", null, ic), el("span", null, txt),
-          el("span", null, Number(x.max) + "° / " + Number(x.min) + "°"),
-          el("span", "dim", Number(x.precip).toLocaleString("nb-NO") + " mm"), el("span", "dim", Number(x.wind) + " m/s"));
-        s.append(w);
-      }
-      return s;
-    }
-    track.replaceChildren(makeSet(false), makeSet(true));
-    track.style.setProperty("--dur", Math.max(25, days.length * 7) + "s");
-    track.style.animation = "";
+    let open = window.innerWidth > 600; try { const v = localStorage.getItem("wx-open"); if (v !== null) open = v === "1"; } catch (e) {}
+    const rows = document.getElementById("wx-rows");
+    const days = (doc && Array.isArray(doc.days) ? doc.days : []).filter((x) => String(x.date) >= iso(0)).slice(0, 3);
+    if (!days.length) { box.hidden = true; pill.hidden = true; return; }
+    rows.replaceChildren(...days.map((x) => {
+      const tr = el("tr");
+      tr.append(el("td", "day", dayName(String(x.date))));
+      const parts = Array.isArray(x.parts) ? x.parts : [null, null, null, x.symbol];
+      for (let k = 0; k < 4; k++) { const [ic, txt] = sym(parts[k]); const td = el("td", "ic", ic); if (txt) td.title = txt; tr.append(td); }
+      const t = el("td", "t"); t.append(deg(x.max), el("span", "sep", " / "), deg(x.min)); tr.append(t);
+      const p = Number(x.precip); tr.append(el("td", "mm", p > 0 ? p.toLocaleString("nb-NO") + " mm" : ""));
+      tr.append(el("td", "wind", Number(x.wind) + " m/s"));
+      return tr;
+    }));
+    if (doc.updated) { const t = Date.parse(String(doc.updated)); if (!isNaN(t)) document.getElementById("wx-foot").textContent = "Holtardalen · Oppdatert " + new Intl.DateTimeFormat("nb-NO", { weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t)) + " · MET Norge"; }
+    setOpen(open);
   }
   fetch("weather.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then(renderWeather).catch(() => renderWeather(null));
 })();

@@ -1,7 +1,7 @@
 name: Oppdater værvarsel
 on:
   schedule:
-    - cron: "47 4 * * *"
+    - cron: "47 4,10,16 * * *"
   workflow_dispatch:
 permissions:
   contents: write
