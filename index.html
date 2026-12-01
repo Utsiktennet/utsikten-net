@@ -7,209 +7,154 @@
 <meta name="description" content="Utsikten, hytta vår i Holtardalen i Rauland.">
 <meta property="og:title" content="Hytta vår – Utsikten">
 <meta property="og:image" content="https://utsikten.net/img/natt-heis.jpg">
-<style>*,*::before,*::after{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-</head>
-<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
-/* Layout: stort hytte-bilde øverst, fortelling om hytta og Rauland, årstidene, bildegalleri med lysboks, vær og familieinngang */
+/* Layout: stort roterende toppbilde, deretter en stor bildevegg. «Om hytta vår» er en egen visning (#om). Værlinje fast nederst. */
 :root {
   --bg: #f1f4f3; --surface: #ffffff; --fg: #16201c; --muted: #5a6963; --line: #d6dedb;
-  --pine: #2d5a47; --pine-soft: #dce8e2; --todo: #9a5a08; --todo-soft: #f8ebd6; --on-photo: #f4f7f6;
+  --pine: #2d5a47; --pine-soft: #dce8e2; --on-photo: #f4f7f6;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+@media (prefers-color-scheme: dark) { :root {
   --bg: #0f1613; --surface: #17211c; --fg: #e4ece8; --muted: #93a39b; --line: #2a3832;
-  --pine: #7fc2a3; --pine-soft: #1f3329; --todo: #f0a94a; --todo-soft: #33270f; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #0f1613; --surface: #17211c; --fg: #e4ece8; --muted: #93a39b; --line: #2a3832;
-  --pine: #7fc2a3; --pine-soft: #1f3329; --todo: #f0a94a; --todo-soft: #33270f; color-scheme: dark }
+  --pine: #7fc2a3; --pine-soft: #1f3329; color-scheme: dark } }
 
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
-.wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 40px; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 16px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 80px); }
+img, video { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1200px; margin: 0 auto; display: grid; gap: 28px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-h2 { font-size: 1.45rem; font-weight: 700; }
-h3 { font-size: 1.05rem; font-weight: 700; }
 p { margin: 0; }
 .label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
 
-.hero { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; max-width: 100%; max-height: 560px; width: 100%; background: #1b2a35; }
-.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8,14,26,.72) 0%, rgba(8,14,26,0) 55%); }
-.hero-text { position: absolute; inset: auto 0 0 0; z-index: 1; padding: clamp(18px, 4vw, 34px); display: grid; gap: 6px; color: var(--on-photo); }
+/* Visninger */
+body:not([data-view="om"]) .om-only { display: none !important; }
+body[data-view="om"] .home-only { display: none !important; }
+
+/* Toppbilde som roterer */
+.hero { position: relative; border-radius: 20px; overflow: hidden; width: 100%; height: clamp(380px, 72vh, 760px); background: #0d1626; }
+.hero .slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; }
+.hero .slide.on { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(8,14,26,.70) 0%, rgba(8,14,26,0) 45%), linear-gradient(180deg, rgba(8,14,26,.35) 0%, rgba(8,14,26,0) 25%); }
+.hero-text { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; color: var(--on-photo); }
+.hero-text > div { display: grid; gap: 6px; min-width: 0; }
 .hero-text .label { color: var(--on-photo); opacity: .85; }
-.hero h1 { font-size: clamp(2.4rem, 9vw, 4.4rem); line-height: 1; letter-spacing: -0.02em; }
-.hero-text p { max-width: 44ch; opacity: .92; }
+.hero h1 { font-size: clamp(2.8rem, 10vw, 5.4rem); line-height: .95; letter-spacing: -0.02em; }
+.om-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--on-photo); color: #16201c; text-decoration: none; font-weight: 600; padding: 12px 18px; border-radius: 999px; }
+.om-btn:hover { background: #ffffff; }
+.dots { position: absolute; z-index: 2; top: clamp(14px, 3vw, 22px); right: clamp(14px, 3vw, 22px); display: flex; gap: 6px; }
+.dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.45); cursor: pointer; }
+.dots button[aria-current="true"] { background: #ffffff; }
 
-.intro { display: grid; gap: 14px; max-width: 64ch; }
-.intro p { font-size: 1.05rem; }
+/* Bildevegg */
+.wall { columns: 2 340px; column-gap: 12px; }
+.wall figure { margin: 0 0 12px; break-inside: avoid; position: relative; border-radius: 14px; overflow: hidden; background: var(--line); }
+.wall button { all: unset; display: block; cursor: zoom-in; width: 100%; }
+.wall button:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
+.wall img, .wall video { width: 100%; height: auto; transition: transform .4s; }
+.wall button:hover img { transform: scale(1.02); }
+.wall figcaption { position: absolute; left: 10px; bottom: 10px; font-size: 0.75rem; font-weight: 500; padding: 3px 9px; border-radius: 999px; background: rgba(8,14,26,.6); color: var(--on-photo); pointer-events: none; }
 
-.highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.hl { display: grid; gap: 6px; padding: 16px 0; border-top: 2px solid var(--pine); }
-.hl p { color: var(--muted); font-size: 0.93rem; }
+/* Om hytta vår */
+.om-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back { color: var(--pine); font-weight: 600; text-decoration: none; padding: 6px 0; }
+.om-intro { display: grid; gap: 12px; max-width: 62ch; }
+.om-intro h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; }
+.om-intro p { font-size: 1.05rem; }
+.story { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.card button { all: unset; cursor: zoom-in; display: block; }
+.card img, .card video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card div { padding: 16px 18px 18px; display: grid; gap: 6px; align-content: start; }
+.card h2 { font-size: 1.2rem; }
+.card p { color: var(--muted); }
 
-.section { display: grid; gap: 16px; }
-.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-.gallery button { all: unset; cursor: zoom-in; border-radius: 10px; overflow: hidden; position: relative; aspect-ratio: 4 / 3; max-width: 100%; background: var(--line); grid-column: span 2; }
-.gallery button.big { grid-column: span 4; grid-row: span 2; aspect-ratio: auto; }
-.gallery button.half { grid-column: span 3; }
-.gallery button:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
-.gallery button:hover img { transform: scale(1.03); }
-.gallery span { position: absolute; left: 8px; bottom: 8px; font-size: 0.72rem; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: rgba(8,14,26,.6); color: var(--on-photo); }
-@media (max-width: 560px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .gallery button, .gallery button.half { grid-column: span 1; }
-  .gallery button.big { grid-column: span 2; grid-row: auto; aspect-ratio: 4 / 3; }
-}
+footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
-.lightbox { position: fixed; inset: 0; z-index: 20; background: rgba(6,10,16,.92); display: grid; grid-template-rows: 1fr auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 16px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 16px) max(16px, env(safe-area-inset-left, 0px)); gap: 12px; }
+/* Lysboks */
+.lightbox { position: fixed; inset: 0; z-index: 30; background: rgba(6,10,16,.94); display: grid; grid-template-rows: 1fr auto; gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 16px) max(16px, env(safe-area-inset-left, 0px)); }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; border-radius: 8px; min-height: 0; }
 .lb-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--on-photo); }
 .lb-bar button { font: inherit; font-weight: 600; color: var(--on-photo); background: rgba(255,255,255,.12); border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
-.lb-bar button:focus-visible { outline: 2px solid var(--on-photo); }
-
-.login { position: absolute; z-index: 2; top: clamp(12px, 3vw, 20px); right: clamp(12px, 3vw, 20px); display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(8,14,26,.55); color: var(--on-photo); text-decoration: none; font-weight: 600; font-size: 0.88rem; padding: 9px 14px; border-radius: 999px; backdrop-filter: blur(6px); }
-.login:hover { background: rgba(8,14,26,.75); }
-.login:focus-visible { outline: 3px solid var(--on-photo); outline-offset: 2px; }
-.login svg { width: 15px; height: 15px; }
-
-/* Hyttebok */
-.book { display: grid; gap: 16px; }
-.book form { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; }
-.row2 { display: grid; grid-template-columns: minmax(0, 160px) minmax(0, 1fr); gap: 10px; }
-@media (max-width: 480px) { .row2 { grid-template-columns: 1fr; } }
-.field { display: grid; gap: 4px; min-width: 0; }
-.field > label { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
-.field input[type=date], .field input[type=text], .field textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; box-sizing: border-box; }
-.field textarea { min-height: 90px; resize: vertical; }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--pine); outline-offset: 1px; }
-.pick { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--pine); font-weight: 600; font-size: 0.9rem; border: 1px dashed var(--pine); border-radius: 10px; padding: 9px 14px; justify-self: start; }
-.pick:focus-within { outline: 2px solid var(--pine); outline-offset: 2px; }
-.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.previews { display: flex; flex-wrap: wrap; gap: 8px; }
-.previews img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
-.form-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: 0.9rem; background: var(--pine); color: var(--surface); padding: 10px 16px; border-radius: 10px; }
-.btn:disabled { opacity: .6; cursor: progress; }
-.btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-.status { font-size: 0.85rem; color: var(--muted); }
-.entries { display: grid; gap: 14px; }
-.entry { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 8px; min-width: 0; }
-.entry-head { display: flex; gap: 10px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-.entry-head b { font-family: var(--display); font-size: 1.05rem; }
-.entry p { white-space: pre-wrap; overflow-wrap: anywhere; }
-.entry-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
-.entry-photos button { all: unset; cursor: zoom-in; aspect-ratio: 1; max-width: 100%; border-radius: 8px; overflow: hidden; background: var(--line); }
-.entry-photos button:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
-.entry-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.del { background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.8rem; cursor: pointer; padding: 0; text-decoration: underline; justify-self: start; }
-.empty { color: var(--muted); }
-
-/* Terrassen */
-.terrace { display: grid; gap: 16px; }
-.terrace-text { display: grid; gap: 10px; max-width: 64ch; }
-.terrace-text p { font-size: 1.02rem; }
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tile { margin: 0; position: relative; aspect-ratio: 3 / 4; max-width: 100%; border-radius: 12px; overflow: hidden; background: #0b0f14; }
-.tile img, .tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tile button { all: unset; cursor: zoom-in; display: block; width: 100%; height: 100%; }
-.tile button:focus-visible { outline: 3px solid var(--pine); outline-offset: -3px; }
-.tile figcaption { position: absolute; left: 8px; bottom: 8px; font-size: 0.72rem; font-weight: 500; padding: 2px 8px; border-radius: 999px; background: rgba(8,14,26,.6); color: var(--on-photo); pointer-events: none; }
-
-/* To visninger: forsiden og hytteboka (#hyttebok) */
-body:not([data-view="hyttebok"]) .book-only { display: none !important; }
-body[data-view="hyttebok"] .home-only { display: none !important; }
-.book-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.back { color: var(--pine); font-weight: 600; text-decoration: none; padding: 6px 0; }
-.back:focus-visible, .teaser a:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; border-radius: 6px; }
-.book-title { display: grid; gap: 6px; }
-.book-title h1 { font-size: clamp(2.2rem, 8vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; }
-.book-title p { color: var(--muted); max-width: 56ch; }
-.teaser { background: var(--pine-soft); border-radius: 16px; padding: clamp(18px, 4vw, 28px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-.teaser div { display: grid; gap: 4px; min-width: 0; flex: 1 1 240px; }
-.teaser p { color: var(--muted); }
-.teaser a { background: var(--pine); color: var(--surface); text-decoration: none; font-weight: 600; padding: 11px 16px; border-radius: 10px; }
 
 /* Værlinje */
-body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 72px); }
 .ticker { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; background: var(--pine); color: var(--surface);
   padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
   display: flex; align-items: stretch; font-size: 0.88rem; box-shadow: 0 -4px 16px rgba(0,0,0,.12); }
-.ticker-tag { flex: none; display: flex; align-items: center; gap: 6px; padding: 11px 14px; font-weight: 600; color: var(--surface); text-decoration: none; background: rgba(0,0,0,.14); }
-.ticker-tag:focus-visible { outline: 2px solid var(--surface); outline-offset: -3px; }
-.ticker-view { overflow: hidden; flex: 1; min-width: 0; display: flex; align-items: center; mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.ticker-tag { flex: none; display: flex; align-items: center; padding: 11px 14px; font-weight: 600; color: var(--surface); text-decoration: none; background: rgba(0,0,0,.14); }
+.ticker-view { overflow: hidden; flex: 1; min-width: 0; display: flex; align-items: center; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
 .ticker-track { display: flex; width: max-content; animation: tick var(--dur, 40s) linear infinite; }
 .ticker:hover .ticker-track, .ticker:focus-within .ticker-track { animation-play-state: paused; }
 .ticker-set { display: flex; gap: 28px; padding-right: 28px; white-space: nowrap; }
 .wx { display: inline-flex; gap: 7px; align-items: baseline; font-variant-numeric: tabular-nums; }
 .wx b { font-weight: 600; }
-.wx .ic { font-size: 1.05rem; }
 .wx .dim { opacity: .78; }
 @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
-  .ticker-view { overflow-x: auto; mask-image: none; }
-  .ticker-set + .ticker-set { display: none; }
-}
-footer { color: var(--muted); font-size: 0.82rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
-footer a { color: var(--pine); font-weight: 600; text-decoration: none; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
 
+@media (prefers-reduced-motion: reduce) {
+  .hero .slide { transition: none; }
+  .ticker-track { animation: none; }
+  .ticker-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .ticker-set + .ticker-set { display: none; }
+  .wall img { transition: none; }
+}
+</style>
+</head>
+<body>
 <div class="wrap">
-  <header class="hero home-only">
-    <img src="img/natt-heis.jpg" alt="Stjernehimmel over stolheisen og hyttefeltet i Holtardalen, med Utsikten nede til høyre" style="object-position: center 75%">
+
+  <!-- Forside -->
+  <header class="hero home-only" aria-label="Utsikten">
+    <img class="slide on" src="img/natt-heis.jpg" alt="Stjernehimmel over stolheisen og hyttefeltet i Holtardalen" style="object-position: center 75%">
+    <img class="slide" src="img/hytta-vinter.jpg" alt="Hytta Utsikten med snø på taket" loading="lazy">
+    <img class="slide" src="img/solnedgang.jpg" alt="Solnedgang ved stolheisen på toppen" loading="lazy">
+    <img class="slide" src="img/hytta-sommer.jpg" alt="Hytta med torvtak om sommeren" loading="lazy" style="object-position: center 40%">
+    <div class="dots" id="dots"></div>
     <div class="hero-text">
-      <span class="label">Utsikten · Holtardalen · Rauland</span>
-      <h1>Hytta vår</h1>
-      <p>Utsikten, høyt oppe i Holtardalen i vakre Rauland.</p>
+      <div>
+        <span class="label">Utsikten · Holtardalen · Rauland</span>
+        <h1>Hytta vår</h1>
+      </div>
+      <a class="om-btn" href="#om">Om hytta vår →</a>
     </div>
   </header>
 
-  <section class="intro home-only">
-    <span class="label">Velkommen</span>
-    <h2>Velkommen til Utsikten</h2>
-    <p>Dette er hytta vår i Holtardalen i Rauland. Her samles vi til skiferier, langhelger og sommerdager i fjellet.</p>
-    <p>Navnet passer godt. Fra terrassen ser vi ut over dalen og fjellene rundt, og om kvelden tennes lysene i hyttefeltet nedenfor mens stjernene kommer fram over heistraseen. Om sommeren gror torvtaket grønt, og om vinteren forsvinner det under snøen.</p>
+  <section class="wall home-only" id="wall" aria-label="Bilder fra hytta">
+    <figure><button type="button"><img src="img/hytta-vinter.jpg" alt="Hytta om vinteren" loading="lazy"></button><figcaption>Vinter</figcaption></figure>
+    <figure><button type="button"><img src="img/terrasse-natt.jpg" alt="Terrassen en vinterkveld med stoler og boblebadet i enden" loading="lazy"></button><figcaption>Terrassen</figcaption></figure>
+    <figure><button type="button"><img src="img/solnedgang.jpg" alt="Solnedgang ved stolheisen på toppen" loading="lazy"></button><figcaption>Toppen</figcaption></figure>
+    <figure><video src="img/terrasse.mp4" poster="img/terrasse-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video av bål i bålpanna en kveld"></video><figcaption>Bålkveld</figcaption></figure>
+    <figure><button type="button"><img src="img/hytta-sommer.jpg" alt="Hytta med torvtak om sommeren" loading="lazy"></button><figcaption>Sommer</figcaption></figure>
+    <figure><button type="button"><img src="img/boblebad.jpg" alt="Boblebadet med blått lys en tåkete kveld" loading="lazy"></button><figcaption>Boblebadet</figcaption></figure>
+    <figure><button type="button"><img src="img/natt-mane.jpg" alt="Månen stiger opp bak heistraseen" loading="lazy"></button><figcaption>Månenatt</figcaption></figure>
+    <figure><button type="button"><img src="img/balpanne.jpg" alt="Bålpanna på terrassen med utsikt over fjellet" loading="lazy"></button><figcaption>Bålpanna</figcaption></figure>
+    <figure><button type="button"><img src="img/natt-heis.jpg" alt="Stjernehimmel over stolheisen og hyttefeltet" loading="lazy"></button><figcaption>Stjernenatt</figcaption></figure>
   </section>
 
-  <section class="highlights home-only" aria-label="Året vårt på Utsikten">
-    <div class="hl"><h3>Vinter</h3><p>Vi spenner på skiene rett utenfor døra, for stolheisen går like forbi hytta. Og når beina er slitne, venter boblebadet og bålpanna på terrassen.</p></div>
-    <div class="hl"><h3>Sommer og høst</h3><p>Turer i fjellet, bading i Totak og lange, lyse kvelder på terrassen.</p></div>
-    <div class="hl"><h3>Kveldene</h3><p>Boblebad under stjernene, månen som stiger opp bak fjellet og stillheten når heisen har stoppet for dagen.</p></div>
+  <!-- Om hytta vår -->
+  <div class="om-top om-only"><a class="back" href="#">← Hytta vår</a><span class="label">Utsikten · Holtardalen · Rauland</span></div>
+
+  <section class="om-intro om-only">
+    <span class="label">Om hytta vår</span>
+    <h1>Velkommen til Utsikten</h1>
+    <p>Hytta vår ligger høyt i Holtardalen i Rauland, med torvtak, stolheisen like utenfor og utsikt over dalen. Her samles vi til skiferier, langhelger og sommerdager i fjellet.</p>
   </section>
 
-  <section class="terrace home-only" aria-labelledby="terrasse">
-    <div class="terrace-text">
-      <span class="label">Hyggen ute</span>
-      <h2 id="terrasse">Terrassen</h2>
-      <p>Terrassen er hjertet på Utsikten. Her henger bålpanna i stativet sitt, og det er alltid noen som fyrer opp når kvelden kommer, enten det er sommer med en kald øl i hånda eller vinter med sn&oslash; på rekkverket.</p>
-      <p>Langs veggen står stolene i lyset fra vinduene, og i enden venter boblebadet med blått lys i vannet. Derfra ser vi rett ut på heistraseen og lysene i hyttefeltet, og i tåka blir torvtakene rundt oss nesten eventyrlige.</p>
-    </div>
-    <div class="tiles" id="terrace-tiles">
-      <figure class="tile"><video src="img/terrasse.mp4" poster="img/terrasse-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video av bål i bålpanna en kveld på terrassen"></video><figcaption>Bålkveld</figcaption></figure>
-      <figure class="tile"><button type="button" data-k="0"><img src="img/balpanne.jpg" alt="Bålpanna på terrassen med utsikt over fjellet og et glass øl i forgrunnen" loading="lazy"></button><figcaption>Bålpanna</figcaption></figure>
-      <figure class="tile"><button type="button" data-k="1"><img src="img/terrasse-natt.jpg" alt="Terrassen en vinterkveld med stoler, lys fra vinduene og boblebadet i enden" loading="lazy"></button><figcaption>Vinterkveld</figcaption></figure>
-      <figure class="tile"><button type="button" data-k="2"><img src="img/boblebad.jpg" alt="Boblebadet med blått lys en tåkete kveld mellom torvtakene" loading="lazy"></button><figcaption>Boblebadet</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section home-only" aria-labelledby="bilder">
-    <div><span class="label">Trykk på et bilde for å se det stort</span><h2 id="bilder">Bilder fra hytta</h2></div>
-    <div class="gallery" id="gallery">
-      <button class="big" data-i="0"><img src="img/hytta-vinter.jpg" alt="Hytta om vinteren"><span>Vinter</span></button>
-      <button data-i="1"><img src="img/hytta-sommer.jpg" alt="Hytta med torvtak om sommeren" loading="lazy"><span>Sommer</span></button>
-      <button data-i="2"><img src="img/solnedgang.jpg" alt="Solnedgang ved stolheisen på toppen" loading="lazy"><span>Toppen</span></button>
-      <button class="half" data-i="3"><img src="img/natt-heis.jpg" alt="Stjernehimmel over heistraseen og hyttefeltet" loading="lazy"><span>Stjernenatt</span></button>
-      <button class="half" data-i="4"><img src="img/natt-mane.jpg" alt="Månen stiger opp bak heistraseen" loading="lazy" style="object-position: center 65%"><span>Månenatt</span></button>
-    </div>
+  <section class="story om-only" id="story" aria-label="Året på Utsikten">
+    <article class="card"><button type="button"><img src="img/hytta-vinter.jpg" alt="Hytta om vinteren" loading="lazy"></button><div><h2>Vinter</h2><p>Ski på rett utenfor døra. Etterpå venter boblebadet og bålpanna.</p></div></article>
+    <article class="card"><button type="button"><img src="img/hytta-sommer.jpg" alt="Hytta om sommeren" loading="lazy"></button><div><h2>Sommer og høst</h2><p>Fjellturer, bading i Totak og lange, lyse kvelder på terrassen.</p></div></article>
+    <article class="card"><video src="img/terrasse.mp4" poster="img/terrasse-poster.jpg" autoplay muted loop playsinline preload="none" aria-label="Video av bål i bålpanna"></video><div><h2>Terrassen</h2><p>Bålpanna, stolene i lyset fra vinduene og boblebadet med utsikt mot heistraseen.</p></div></article>
+    <article class="card"><button type="button"><img src="img/natt-mane.jpg" alt="Månen over heistraseen" loading="lazy"></button><div><h2>Kveldene</h2><p>Stjernehimmel, månen bak fjellet og stillheten når heisen har stoppet.</p></div></article>
   </section>
 
   <footer><span>Bildene er tatt av familien.</span><span>Værdata fra Meteorologisk institutt og Yr.</span></footer>
@@ -232,6 +177,35 @@ footer a { color: var(--pine); font-weight: 600; text-decoration: none; }
 
 <script>
 (function () {
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  /* ---------- Visninger ---------- */
+  function route() {
+    if (location.hash === "#om") document.body.dataset.view = "om"; else delete document.body.dataset.view;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route); route();
+
+  /* ---------- Roterende toppbilde ---------- */
+  const slides = [...document.querySelectorAll(".hero .slide")];
+  const dots = document.getElementById("dots");
+  let cur = 0, timer = null;
+  function go(n) {
+    slides[cur].classList.remove("on"); dots.children[cur].removeAttribute("aria-current");
+    cur = (n + slides.length) % slides.length;
+    slides[cur].classList.add("on"); dots.children[cur].setAttribute("aria-current", "true");
+  }
+  slides.forEach((s, i) => {
+    const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Vis bilde " + (i + 1));
+    if (i === 0) b.setAttribute("aria-current", "true");
+    b.addEventListener("click", () => { go(i); restart(); });
+    dots.append(b);
+  });
+  function restart() { if (reduce) return; clearInterval(timer); timer = setInterval(() => go(cur + 1), 7000); }
+  restart();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearInterval(timer); else restart(); });
+
   /* ---------- Lysboks ---------- */
   const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap");
   let set = [], idx = 0, last = null;
@@ -248,50 +222,41 @@ footer a { color: var(--pine); font-weight: 600; text-decoration: none; }
     if (e.key === "ArrowRight") show(idx + 1);
     if (e.key === "ArrowLeft") show(idx - 1);
   });
-  const galBtns = [...document.querySelectorAll("#gallery button")];
-  const galItems = galBtns.map((b) => { const im = b.querySelector("img"); return { src: im.getAttribute("src"), alt: im.alt, cap: b.querySelector("span").textContent }; });
-  galBtns.forEach((b, n) => b.addEventListener("click", () => openLb(galItems, n)));
-  const terBtns = [...document.querySelectorAll("#terrace-tiles button")];
-  const terItems = terBtns.map((b) => { const im = b.querySelector("img"); return { src: im.getAttribute("src"), alt: im.alt, cap: b.parentNode.querySelector("figcaption").textContent }; });
-  terBtns.forEach((b, n) => b.addEventListener("click", () => openLb(terItems, n)));
-  const vid = document.querySelector("#terrace-tiles video");
-  if (vid && window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { vid.removeAttribute("autoplay"); vid.pause(); vid.controls = true; }
-
-  /* ---------- Hjelpere ---------- */
-  const fmtLong = new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "long", year: "numeric" });
-  const fmtDay = new Intl.DateTimeFormat("nb-NO", { weekday: "short", day: "numeric", month: "short" });
-  function parseDay(d) { const t = Date.parse(String(d) + "T12:00:00"); return isNaN(t) ? null : new Date(t); }
-  function isoToday(off) { const d = new Date(); d.setDate(d.getDate() + (off || 0)); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
-  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function bindSet(root, capSel) {
+    const btns = [...document.querySelectorAll(root + " button")];
+    const items = btns.map((b) => { const im = b.querySelector("img"); const c = b.parentNode.querySelector(capSel); return { src: im.getAttribute("src"), alt: im.alt, cap: c ? c.textContent : "" }; });
+    btns.forEach((b, n) => b.addEventListener("click", () => openLb(items, n)));
+  }
+  bindSet("#wall", "figcaption");
+  bindSet("#story", "h2");
+  if (reduce) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
 
   /* ---------- Vær ---------- */
   const SYM = [["thunder", "⛈️", "Torden"], ["sleet", "🌨️", "Sludd"], ["snow", "❄️", "Snø"], ["rain", "🌧️", "Regn"], ["fog", "🌫️", "Tåke"],
     ["partlycloudy", "⛅", "Delvis skyet"], ["cloudy", "☁️", "Skyet"], ["fair", "🌤️", "Lettskyet"], ["clearsky", "☀️", "Klarvær"]];
-  function sym(code) { const c = String(code || ""); for (const [k, i, t] of SYM) if (c.includes(k)) return [i, (c.startsWith("light") ? "Lett " + t.toLowerCase() : c.startsWith("heavy") ? "Kraftig " + t.toLowerCase() : t)]; return ["·", ""]; }
-  function dayName(d) { if (d === isoToday(0)) return "I dag"; if (d === isoToday(1)) return "I morgen"; const p = parseDay(d); return p ? fmtDay.format(p) : String(d); }
+  function sym(code) { const c = String(code || ""); for (const [k, i, t] of SYM) if (c.includes(k)) return [i, c.startsWith("light") ? "Lett " + t.toLowerCase() : c.startsWith("heavy") ? "Kraftig " + t.toLowerCase() : t]; return ["·", ""]; }
+  function iso(off) { const d = new Date(); d.setDate(d.getDate() + off); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  const fmtDay = new Intl.DateTimeFormat("nb-NO", { weekday: "short", day: "numeric", month: "short" });
+  function dayName(d) { if (d === iso(0)) return "I dag"; if (d === iso(1)) return "I morgen"; const t = Date.parse(d + "T12:00:00"); return isNaN(t) ? d : fmtDay.format(new Date(t)); }
   function renderWeather(doc) {
     const track = document.getElementById("wx-track");
-    const days = (doc && Array.isArray(doc.days) ? doc.days : []).filter((x) => String(x.date) >= isoToday(0));
-    if (!days.length) { const box = el("div", "ticker-set"); box.append(el("span", "wx dim", "Værvarselet er ikke tilgjengelig akkurat nå. Trykk «Været» for Yr.")); track.replaceChildren(box); track.style.animation = "none"; return; }
+    const days = (doc && Array.isArray(doc.days) ? doc.days : []).filter((x) => String(x.date) >= iso(0));
+    if (!days.length) { const s = el("div", "ticker-set"); s.append(el("span", "wx dim", "Værvarselet er ikke tilgjengelig akkurat nå. Trykk «Været» for Yr.")); track.replaceChildren(s); return; }
     function makeSet(hidden) {
       const s = el("div", "ticker-set"); if (hidden) s.setAttribute("aria-hidden", "true");
       for (const x of days) {
-        const [ic, txt] = sym(x.symbol);
-        const w = el("span", "wx");
-        w.append(el("b", null, dayName(String(x.date))), el("span", "ic", ic), el("span", null, txt),
+        const [ic, txt] = sym(x.symbol); const w = el("span", "wx");
+        w.append(el("b", null, dayName(String(x.date))), el("span", null, ic), el("span", null, txt),
           el("span", null, Number(x.max) + "° / " + Number(x.min) + "°"),
           el("span", "dim", Number(x.precip).toLocaleString("nb-NO") + " mm"), el("span", "dim", Number(x.wind) + " m/s"));
         s.append(w);
       }
-      if (doc.updated) { const t = Date.parse(String(doc.updated)); if (!isNaN(t)) s.append(el("span", "wx dim", "Oppdatert " + new Intl.DateTimeFormat("nb-NO", { weekday: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(t)))); }
       return s;
     }
     track.replaceChildren(makeSet(false), makeSet(true));
-    track.style.animation = "";
     track.style.setProperty("--dur", Math.max(25, days.length * 7) + "s");
+    track.style.animation = "";
   }
-
-  /* ---------- Hent vær ---------- */
   fetch("weather.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then(renderWeather).catch(() => renderWeather(null));
 })();
 </script>
