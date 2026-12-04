@@ -1,33 +1,19 @@
 {
- "updated": "2026-12-03T19:41+01:00",
+ "updated": "2026-12-04T06:46+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
-   "date": "2026-12-03",
-   "min": 1,
-   "max": 2,
-   "precip": 0.0,
-   "wind": 4,
-   "symbol": "cloudy",
-   "parts": [
-    null,
-    null,
-    null,
-    "cloudy"
-   ]
-  },
-  {
    "date": "2026-12-04",
-   "min": -5,
-   "max": 1,
+   "min": -4,
+   "max": 0,
    "precip": 0.0,
-   "wind": 3,
-   "symbol": "fair_day",
+   "wind": 2,
+   "symbol": "partlycloudy_day",
    "parts": [
-    "cloudy",
-    "fair_day",
-    "fair_day",
+    null,
+    "clearsky_day",
+    "partlycloudy_day",
     "partlycloudy_night"
    ]
   },
@@ -36,26 +22,26 @@
    "min": -5,
    "max": 2,
    "precip": 0.0,
-   "wind": 4,
-   "symbol": "fog",
+   "wind": 5,
+   "symbol": "cloudy",
    "parts": [
     "clearsky_night",
     "partlycloudy_day",
-    "fog",
-    "fog"
+    "cloudy",
+    "partlycloudy_night"
    ]
   },
   {
    "date": "2026-12-06",
-   "min": -2,
+   "min": -4,
    "max": 0,
    "precip": 0.0,
    "wind": 5,
-   "symbol": "fair_day",
+   "symbol": "clearsky_day",
    "parts": [
     "clearsky_night",
-    null,
-    null,
+    "clearsky_day",
+    "clearsky_day",
     null
    ]
   },
@@ -65,20 +51,6 @@
    "max": 1,
    "precip": 0.0,
    "wind": 6,
-   "symbol": "partlycloudy_day",
-   "parts": [
-    null,
-    null,
-    null,
-    null
-   ]
-  },
-  {
-   "date": "2026-12-08",
-   "min": 0,
-   "max": 1,
-   "precip": 0.0,
-   "wind": 6,
    "symbol": "cloudy",
    "parts": [
     null,
@@ -88,12 +60,40 @@
    ]
   },
   {
-   "date": "2026-12-09",
+   "date": "2026-12-08",
    "min": -6,
-   "max": -2,
+   "max": 0,
+   "precip": 0.0,
+   "wind": 5,
+   "symbol": "fair_day",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "min": -7,
+   "max": -4,
    "precip": 0.0,
    "wind": 3,
-   "symbol": "fair_day",
+   "symbol": "partlycloudy_day",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "min": -5,
+   "max": -3,
+   "precip": 0.0,
+   "wind": 4,
+   "symbol": "cloudy",
    "parts": [
     null,
     null,
