@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-05T12:39+01:00",
+ "updated": "2026-12-05T18:32+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
    "date": "2026-12-05",
-   "min": 0,
+   "min": 1,
    "max": 2,
    "precip": 0.0,
    "wind": 5,
-   "symbol": "fog",
+   "symbol": "partlycloudy_night",
    "parts": [
     null,
     null,
-    "fog",
+    null,
     "partlycloudy_night"
    ]
   },
   {
    "date": "2026-12-06",
-   "min": -6,
-   "max": -1,
+   "min": -5,
+   "max": 0,
    "precip": 0.0,
    "wind": 5,
    "symbol": "clearsky_day",
@@ -36,7 +36,7 @@
    "min": -4,
    "max": 0,
    "precip": 0.0,
-   "wind": 5,
+   "wind": 6,
    "symbol": "partlycloudy_day",
    "parts": [
     "cloudy",
@@ -48,12 +48,12 @@
   {
    "date": "2026-12-08",
    "min": -6,
-   "max": -3,
+   "max": -4,
    "precip": 0.0,
-   "wind": 4,
+   "wind": 3,
    "symbol": "partlycloudy_day",
    "parts": [
-    null,
+    "clearsky_night",
     null,
     null,
     null
