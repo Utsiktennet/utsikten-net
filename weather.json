@@ -1,31 +1,17 @@
 {
- "updated": "2026-12-05T18:32+01:00",
+ "updated": "2026-12-06T06:42+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
-  {
-   "date": "2026-12-05",
-   "min": 1,
-   "max": 2,
-   "precip": 0.0,
-   "wind": 5,
-   "symbol": "partlycloudy_night",
-   "parts": [
-    null,
-    null,
-    null,
-    "partlycloudy_night"
-   ]
-  },
   {
    "date": "2026-12-06",
    "min": -5,
    "max": 0,
    "precip": 0.0,
-   "wind": 5,
+   "wind": 4,
    "symbol": "clearsky_day",
    "parts": [
-    "clearsky_night",
+    null,
     "clearsky_day",
     "clearsky_day",
     "partlycloudy_night"
@@ -34,37 +20,37 @@
   {
    "date": "2026-12-07",
    "min": -4,
-   "max": 0,
+   "max": 1,
    "precip": 0.0,
-   "wind": 6,
-   "symbol": "partlycloudy_day",
+   "wind": 8,
+   "symbol": "fair_day",
    "parts": [
     "cloudy",
     "partlycloudy_day",
-    "partlycloudy_day",
+    "fair_day",
     "clearsky_night"
    ]
   },
   {
    "date": "2026-12-08",
-   "min": -6,
+   "min": -8,
    "max": -4,
    "precip": 0.0,
-   "wind": 3,
+   "wind": 4,
    "symbol": "partlycloudy_day",
    "parts": [
     "clearsky_night",
-    null,
-    null,
+    "fair_day",
+    "partlycloudy_day",
     null
    ]
   },
   {
    "date": "2026-12-09",
    "min": -4,
-   "max": -3,
+   "max": -2,
    "precip": 0.0,
-   "wind": 3,
+   "wind": 7,
    "symbol": "cloudy",
    "parts": [
     null,
@@ -78,8 +64,8 @@
    "min": -5,
    "max": -4,
    "precip": 0.0,
-   "wind": 5,
-   "symbol": "cloudy",
+   "wind": 8,
+   "symbol": "partlycloudy_day",
    "parts": [
     null,
     null,
@@ -89,11 +75,25 @@
   },
   {
    "date": "2026-12-11",
-   "min": -6,
-   "max": -4,
+   "min": -9,
+   "max": -6,
    "precip": 0.0,
    "wind": 5,
-   "symbol": "fair_day",
+   "symbol": "clearsky_day",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "min": -10,
+   "max": -6,
+   "precip": 0.0,
+   "wind": 4,
+   "symbol": "partlycloudy_day",
    "parts": [
     null,
     null,
