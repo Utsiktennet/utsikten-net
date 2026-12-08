@@ -1,31 +1,17 @@
 {
- "updated": "2026-12-07T18:47+01:00",
+ "updated": "2026-12-08T06:43+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
-   "date": "2026-12-07",
-   "min": -2,
-   "max": 1,
-   "precip": 0.0,
-   "wind": 9,
-   "symbol": "clearsky_night",
-   "parts": [
-    null,
-    null,
-    null,
-    "clearsky_night"
-   ]
-  },
-  {
    "date": "2026-12-08",
    "min": -8,
-   "max": -3,
-   "precip": 0.9,
-   "wind": 4,
+   "max": -2,
+   "precip": 0.6,
+   "wind": 3,
    "symbol": "partlycloudy_day",
    "parts": [
-    "clearsky_night",
+    null,
     "clearsky_day",
     "partlycloudy_day",
     "lightsnow"
@@ -35,8 +21,8 @@
    "date": "2026-12-09",
    "min": -5,
    "max": -2,
-   "precip": 5.2,
-   "wind": 7,
+   "precip": 4.7,
+   "wind": 6,
    "symbol": "partlycloudy_day",
    "parts": [
     "snow",
@@ -47,25 +33,25 @@
   },
   {
    "date": "2026-12-10",
-   "min": -5,
+   "min": -8,
    "max": -4,
    "precip": 0.0,
-   "wind": 8,
-   "symbol": "partlycloudy_day",
+   "wind": 9,
+   "symbol": "fair_day",
    "parts": [
-    "fair_night",
-    null,
-    null,
+    "clearsky_night",
+    "clearsky_day",
+    "fair_day",
     null
    ]
   },
   {
    "date": "2026-12-11",
-   "min": -8,
-   "max": -4,
+   "min": -7,
+   "max": -3,
    "precip": 0.0,
    "wind": 9,
-   "symbol": "clearsky_day",
+   "symbol": "fair_day",
    "parts": [
     null,
     null,
@@ -75,10 +61,10 @@
   },
   {
    "date": "2026-12-12",
-   "min": -10,
-   "max": -8,
+   "min": -9,
+   "max": -7,
    "precip": 0.0,
-   "wind": 3,
+   "wind": 4,
    "symbol": "clearsky_day",
    "parts": [
     null,
@@ -89,11 +75,25 @@
   },
   {
    "date": "2026-12-13",
-   "min": -10,
+   "min": -9,
    "max": -8,
    "precip": 0.0,
+   "wind": 2,
+   "symbol": "partlycloudy_day",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "min": -10,
+   "max": -6,
+   "precip": 0.0,
    "wind": 3,
-   "symbol": "cloudy",
+   "symbol": "partlycloudy_day",
    "parts": [
     null,
     null,
