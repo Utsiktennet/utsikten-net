@@ -1,71 +1,57 @@
 {
- "updated": "2026-12-14T19:04+01:00",
+ "updated": "2026-12-15T07:26+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
-   "date": "2026-12-14",
-   "min": -5,
-   "max": -5,
-   "precip": 1.2,
-   "wind": 4,
-   "symbol": "lightsnow",
-   "parts": [
-    null,
-    null,
-    null,
-    "lightsnow"
-   ]
-  },
-  {
    "date": "2026-12-15",
    "min": -4,
-   "max": 1,
-   "precip": 0.7,
-   "wind": 8,
+   "max": 0,
+   "precip": 0.0,
+   "wind": 6,
    "symbol": "fair_day",
    "parts": [
-    "cloudy",
-    "lightsnow",
+    null,
+    "fog",
     "fair_day",
     "cloudy"
    ]
   },
   {
    "date": "2026-12-16",
-   "min": -2,
-   "max": 1,
-   "precip": 5.3,
+   "min": -1,
+   "max": 0,
+   "precip": 12.4,
    "wind": 5,
-   "symbol": "cloudy",
+   "symbol": "snow",
    "parts": [
-    "sleet",
     "lightsleet",
     "cloudy",
-    "lightsnow"
+    "snow",
+    "heavysnow"
    ]
   },
   {
    "date": "2026-12-17",
-   "min": -2,
+   "min": -4,
    "max": -2,
    "precip": 0.0,
-   "wind": 4,
-   "symbol": "cloudy",
+   "wind": 7,
+   "symbol": "partlycloudy_day",
    "parts": [
-    "cloudy",
-    null,
-    null,
+    "fair_night",
+    "partlycloudy_day",
+    "partlycloudy_day",
     null
    ]
   },
   {
    "date": "2026-12-18",
-   "min": -1,
+   "min": -3,
    "max": -1,
    "precip": 0.0,
-   "wind": 7,
-   "symbol": "snow",
+   "wind": 5,
+   "symbol": "lightsnow",
    "parts": [
     null,
     null,
@@ -75,11 +61,11 @@
   },
   {
    "date": "2026-12-19",
-   "min": -1,
-   "max": 0,
+   "min": -2,
+   "max": -2,
    "precip": 0.0,
    "wind": 6,
-   "symbol": "cloudy",
+   "symbol": "lightsnow",
    "parts": [
     null,
     null,
@@ -93,6 +79,20 @@
    "max": -1,
    "precip": 0.0,
    "wind": 5,
+   "symbol": "cloudy",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "min": -3,
+   "max": -1,
+   "precip": 0.0,
+   "wind": 3,
    "symbol": "cloudy",
    "parts": [
     null,
