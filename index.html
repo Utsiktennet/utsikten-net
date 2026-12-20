@@ -76,6 +76,10 @@ body[data-view="om"] .home-only { display: none !important; }
 .om-intro { display: grid; gap: 12px; max-width: 62ch; }
 .om-intro h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; }
 .om-intro p { font-size: 1.05rem; }
+.adresse { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; font-style: normal; margin-top: 4px; }
+.adresse b { font-weight: 600; }
+.adresse a { color: var(--pine); font-weight: 600; text-decoration: none; border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; }
+.adresse a:hover { background: var(--pine-soft); }
 .story { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .card button { all: unset; cursor: zoom-in; display: block; }
@@ -174,6 +178,7 @@ footer { color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--li
     <span class="label">Om Utsikten</span>
     <h1>Velkommen til Utsikten</h1>
     <p>Hytta ligger høyt i Holtardalen i Rauland, med torvtak, stolheisen like utenfor og utsikt over dalen. Her samles vi til skiferier, langhelger og sommerdager i fjellet.</p>
+    <address class="adresse"><b>📍 Holterbakken 72 – Rauland</b><a href="https://maps.app.goo.gl/DVr1EvQKLX3X6vr66" target="_blank" rel="noopener">Vis i kart ↗</a></address>
   </section>
 
   <section class="story om-only" id="story" aria-label="Året på Utsikten">
