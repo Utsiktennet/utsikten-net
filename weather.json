@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-24T06:35+01:00",
+ "updated": "2026-12-24T12:29+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
    "date": "2026-12-24",
-   "min": -7,
-   "max": -1,
-   "precip": 0.1,
-   "wind": 3,
+   "min": -5,
+   "max": 0,
+   "precip": 0.0,
+   "wind": 2,
    "symbol": "partlycloudy_day",
    "parts": [
     null,
-    "cloudy",
+    null,
     "partlycloudy_day",
-    "partlycloudy_night"
+    "cloudy"
    ]
   },
   {
    "date": "2026-12-25",
-   "min": -4,
-   "max": 1,
-   "precip": 2.2,
+   "min": -3,
+   "max": 2,
+   "precip": 2.3,
    "wind": 4,
-   "symbol": "cloudy",
+   "symbol": "fog",
    "parts": [
     "lightsnow",
     "lightsleet",
-    "cloudy",
-    "cloudy"
+    "fog",
+    "fog"
    ]
   },
   {
    "date": "2026-12-26",
    "min": 1,
    "max": 3,
-   "precip": 5.4,
+   "precip": 12.1,
    "wind": 6,
    "symbol": "rain",
    "parts": [
-    "cloudy",
+    "lightrain",
     "rain",
     "rain",
-    null
+    "sleet"
    ]
   },
   {
@@ -61,11 +61,11 @@
   },
   {
    "date": "2026-12-28",
-   "min": 0,
+   "min": -1,
    "max": 2,
    "precip": 0.0,
    "wind": 9,
-   "symbol": "lightsnow",
+   "symbol": "cloudy",
    "parts": [
     null,
     null,
@@ -76,10 +76,10 @@
   {
    "date": "2026-12-29",
    "min": -4,
-   "max": 0,
+   "max": -1,
    "precip": 0.0,
    "wind": 8,
-   "symbol": "partlycloudy_day",
+   "symbol": "lightsnowshowers_day",
    "parts": [
     null,
     null,
@@ -89,7 +89,7 @@
   },
   {
    "date": "2026-12-30",
-   "min": -4,
+   "min": -5,
    "max": -3,
    "precip": 0.0,
    "wind": 4,
