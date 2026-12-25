@@ -1,70 +1,56 @@
 {
- "updated": "2026-12-24T18:25+01:00",
+ "updated": "2026-12-25T06:38+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
-   "date": "2026-12-24",
-   "min": -5,
-   "max": -3,
-   "precip": 0.0,
-   "wind": 2,
+   "date": "2026-12-25",
+   "min": -1,
+   "max": 2,
+   "precip": 1.4,
+   "wind": 4,
    "symbol": "cloudy",
    "parts": [
     null,
-    null,
-    null,
-    "cloudy"
-   ]
-  },
-  {
-   "date": "2026-12-25",
-   "min": -3,
-   "max": 2,
-   "precip": 2.6,
-   "wind": 4,
-   "symbol": "fog",
-   "parts": [
-    "lightsnow",
     "lightsleet",
-    "fog",
+    "cloudy",
     "cloudy"
    ]
   },
   {
    "date": "2026-12-26",
    "min": 0,
-   "max": 3,
-   "precip": 14.0,
-   "wind": 6,
-   "symbol": "rain",
+   "max": 4,
+   "precip": 15.6,
+   "wind": 8,
+   "symbol": "heavyrain",
    "parts": [
-    "cloudy",
+    "fog",
     "rain",
-    "rain",
+    "heavyrain",
     "sleet"
    ]
   },
   {
    "date": "2026-12-27",
-   "min": -2,
+   "min": -5,
    "max": 0,
-   "precip": 0.1,
-   "wind": 7,
-   "symbol": "snow",
+   "precip": 0.2,
+   "wind": 6,
+   "symbol": "partlycloudy_day",
    "parts": [
-    "lightsnow",
-    null,
-    null,
+    "partlycloudy_night",
+    "fair_day",
+    "partlycloudy_day",
     null
    ]
   },
   {
    "date": "2026-12-28",
-   "min": -1,
-   "max": 2,
+   "min": -2,
+   "max": 1,
    "precip": 0.0,
-   "wind": 9,
+   "wind": 8,
    "symbol": "cloudy",
    "parts": [
     null,
@@ -75,11 +61,11 @@
   },
   {
    "date": "2026-12-29",
-   "min": -4,
-   "max": -1,
+   "min": -5,
+   "max": -2,
    "precip": 0.0,
-   "wind": 8,
-   "symbol": "lightsnowshowers_day",
+   "wind": 6,
+   "symbol": "partlycloudy_day",
    "parts": [
     null,
     null,
@@ -89,10 +75,24 @@
   },
   {
    "date": "2026-12-30",
-   "min": -5,
+   "min": -4,
    "max": -3,
    "precip": 0.0,
    "wind": 4,
+   "symbol": "cloudy",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "min": -7,
+   "max": -5,
+   "precip": 0.0,
+   "wind": 3,
    "symbol": "cloudy",
    "parts": [
     null,
