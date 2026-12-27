@@ -1,32 +1,18 @@
 {
- "updated": "2026-12-26T18:15+01:00",
+ "updated": "2026-12-27T06:28+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
-   "date": "2026-12-26",
-   "min": 0,
-   "max": 3,
-   "precip": 11.0,
-   "wind": 8,
-   "symbol": "heavysleet",
-   "parts": [
-    null,
-    null,
-    null,
-    "heavysleet"
-   ]
-  },
-  {
    "date": "2026-12-27",
-   "min": -5,
-   "max": -1,
-   "precip": 1.1,
-   "wind": 4,
+   "min": -3,
+   "max": -2,
+   "precip": 0.8,
+   "wind": 6,
    "symbol": "partlycloudy_day",
    "parts": [
-    "lightsnowshowers_night",
-    "fair_day",
+    null,
+    "partlycloudy_day",
     "partlycloudy_day",
     "lightsnow"
    ]
@@ -34,9 +20,9 @@
   {
    "date": "2026-12-28",
    "min": -2,
-   "max": -1,
-   "precip": 3.3,
-   "wind": 11,
+   "max": 0,
+   "precip": 3.1,
+   "wind": 10,
    "symbol": "lightsnowshowers_day",
    "parts": [
     "lightsnowshowers_night",
@@ -47,22 +33,22 @@
   },
   {
    "date": "2026-12-29",
-   "min": -6,
-   "max": -2,
-   "precip": 0.1,
-   "wind": 8,
-   "symbol": "partlycloudy_day",
+   "min": -4,
+   "max": -1,
+   "precip": 1.7,
+   "wind": 9,
+   "symbol": "fair_day",
    "parts": [
-    "lightsnowshowers_night",
-    null,
-    null,
+    "lightsnow",
+    "lightsnowshowers_day",
+    "fair_day",
     null
    ]
   },
   {
    "date": "2026-12-30",
-   "min": -6,
-   "max": -3,
+   "min": -5,
+   "max": -2,
    "precip": 0.0,
    "wind": 3,
    "symbol": "lightsnow",
@@ -76,7 +62,7 @@
   {
    "date": "2026-12-31",
    "min": -5,
-   "max": -4,
+   "max": -3,
    "precip": 0.0,
    "wind": 3,
    "symbol": "cloudy",
@@ -89,11 +75,25 @@
   },
   {
    "date": "2027-01-01",
-   "min": -8,
+   "min": -7,
    "max": -5,
    "precip": 0.0,
-   "wind": 4,
+   "wind": 3,
    "symbol": "cloudy",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "min": -10,
+   "max": -7,
+   "precip": 0.0,
+   "wind": 4,
+   "symbol": "fair_day",
    "parts": [
     null,
     null,
