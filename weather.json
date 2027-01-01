@@ -1,46 +1,32 @@
 {
- "updated": "2026-12-31T23:18+01:00",
+ "updated": "2027-01-01T14:15+01:00",
  "place": "Holtardalen, Rauland",
  "source": "MET Norway / Yr",
  "days": [
   {
-   "date": "2026-12-31",
-   "min": -4,
-   "max": -4,
-   "precip": 0.7,
-   "wind": 4,
-   "symbol": "lightsnow",
-   "parts": [
-    null,
-    null,
-    null,
-    "snow"
-   ]
-  },
-  {
    "date": "2027-01-01",
-   "min": -8,
+   "min": -6,
    "max": -4,
-   "precip": 0.9,
-   "wind": 5,
+   "precip": 0.0,
+   "wind": 2,
    "symbol": "cloudy",
    "parts": [
-    "lightsnow",
-    "lightsnow",
+    null,
+    null,
     "cloudy",
     "cloudy"
    ]
   },
   {
    "date": "2027-01-02",
-   "min": -10,
-   "max": -8,
-   "precip": 0.0,
+   "min": -8,
+   "max": -6,
+   "precip": 1.0,
    "wind": 3,
    "symbol": "cloudy",
    "parts": [
-    "partlycloudy_night",
-    "cloudy",
+    "lightsnow",
+    "lightsnow",
     "cloudy",
     "cloudy"
    ]
@@ -48,23 +34,23 @@
   {
    "date": "2027-01-03",
    "min": -12,
-   "max": -8,
+   "max": -9,
    "precip": 0.0,
    "wind": 2,
-   "symbol": "partlycloudy_day",
+   "symbol": "fair_day",
    "parts": [
-    "cloudy",
-    "cloudy",
-    null,
-    null
+    "partlycloudy_night",
+    "partlycloudy_day",
+    "fair_day",
+    "clearsky_night"
    ]
   },
   {
    "date": "2027-01-04",
-   "min": -12,
-   "max": -10,
+   "min": -13,
+   "max": -11,
    "precip": 0.0,
-   "wind": 3,
+   "wind": 2,
    "symbol": "fair_day",
    "parts": [
     null,
@@ -75,7 +61,7 @@
   },
   {
    "date": "2027-01-05",
-   "min": -11,
+   "min": -12,
    "max": -5,
    "precip": 0.0,
    "wind": 6,
@@ -90,9 +76,23 @@
   {
    "date": "2027-01-06",
    "min": -4,
-   "max": -4,
+   "max": -3,
    "precip": 0.0,
    "wind": 6,
+   "symbol": "cloudy",
+   "parts": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "min": -5,
+   "max": -3,
+   "precip": 0.0,
+   "wind": 4,
    "symbol": "cloudy",
    "parts": [
     null,
